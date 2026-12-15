@@ -124,6 +124,53 @@
         </section>
 
         
+        <section id="self-projects">
+            <h2>Independent Projects</h2>
+            <div class="project-grid">
+
+                <div class="card card--featured">
+                    <div class="card-content">
+                        <span class="badge">Featured · Independent research · Ongoing</span>
+                        <h3>PathSync: Agentic RAG for Surgical Pathology Report Drafting</h3>
+                        <p>
+                            End-to-end, multi-modal agentic RAG pipeline that turns raw H&amp;E whole-slide images into cited,
+                            hallucination-guarded draft pathology reports. Slides are tiled, stain-normalised (Macenko) and encoded with UNI2-h;
+                            a CONCH zero-shot classifier summarises morphology, and a three-agent LangGraph pipeline (Ingest &rarr; Retrieve &rarr; Report)
+                            grounds findings in retrieved evidence from a TCGA-BRCA and PubMed knowledge base. Paper in preparation.
+                        </p>
+                        <ul>
+                            <li><strong>Retrieval stack:</strong> domain-adapted MedCPT query encoder + BM25 fused with reciprocal rank fusion, discriminative multi-hop retrieval, a MedCPT cross-encoder reranker and a <code>cancer_type</code> metadata pre-filter, served over pgvector with section-aware chunking of 9,500+ TCGA-BRCA reports and PubMed abstracts.</li>
+                            <li><strong>Grounding &amp; safety:</strong> programmatic citation-substring verification plus a DeBERTa-v3-large NLI hallucination guard; faithfulness 0.96 and hallucination rate 0.16 on a leakage-controlled held-out set of 100 breast cases (3 runs each).</li>
+                            <li><strong>Auditable evaluation:</strong> train-only knowledge base, deterministic IR metrics (Recall 0.83, nDCG@10 0.60, MRR, MAP) replacing noisy LLM-judged scores, an evidence-level &ldquo;generalized gold&rdquo; reference, and paired Wilcoxon significance testing across all ablations.</li>
+                            <li><strong>Gold-value reachability diagnostic:</strong> a deterministic metric showing that ranking scores alone don&rsquo;t predict what the generator can actually say; acting on it, reranker configuration changes lifted concept F1 from 0.58 to 0.68 at unchanged faithfulness.</li>
+                            <li><strong>Pipeline audit:</strong> audited the NLI guard&rsquo;s premise window and quality-filtered the evaluation data (OCR-robust section extraction recovered ~150 cases) so reported numbers reflect retrieval rather than measurement artefacts.</li>
+                            <li><strong>Vision side:</strong> slide-level image-to-image case retrieval over 1,100+ whole-slide images and 150,000+ tissue tiles (UNI2-h embeddings) with a FastAPI endpoint and frontend panel; fixed a zero-shot CONCH calibration issue, raising balanced ductal/lobular accuracy from 52% to 75%.</li>
+                        </ul>
+                        <div class="tags">
+                            <span>Python</span><span>LangGraph</span><span>PyTorch</span><span>UNI2-h</span><span>CONCH</span><span>MedCPT</span><span>pgvector</span><span>FastAPI</span><span>NLI Guard</span><span>RAG Evaluation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <h3>Medical RAG Conversational QA System</h3>
+                        <p>
+                            Built a retrieval-augmented medical question-answering chatbot using LangChain, Pinecone and OpenAI GPT-4.
+                            Designed document ingestion, semantic embedding and vector-search workflows, and tuned prompts and adaptive context
+                            retrieval to improve domain recall and reduce hallucinations. Evaluated retrieval quality and response latency across multiple document sources.
+                        </p>
+                        <div class="tags"><span>LangChain</span><span>Pinecone</span><span>GPT-4</span><span>Vector Search</span></div>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/neeraj-t11/Medical-Chatbot-RAG" target="_blank">GitHub</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
         <section id="academic-projects">
             <h2>Academic Projects</h2>
 
@@ -131,11 +178,14 @@
 
                 <div class="card">
                     <div class="card-content">
-                        <h3>GAN-based Medical Image Translation</h3>
+                        <h3>GAN-based H&amp;E to IHC Image Translation</h3>
                         <p>
-                            Developed a GAN architecture to convert H&E histopathology images into IHC images for HER2 biomarker detection. 
-                            Improved classification accuracy by ~24% using classification-guided loss and feature matching.
+                            MSc dissertation. Designed a GAN architecture to translate H&amp;E histopathology images into synthetic IHC images for
+                            HER2 biomarker prediction (IHC 3+ grading) in breast cancer. Integrated classification-guided losses and feature matching
+                            with a pretrained RegNet backbone, achieving a 24% improvement in classification accuracy over baseline models and better
+                            PSNR, SSIM, Perceptual Loss and LPIPS.
                         </p>
+                        <div class="tags"><span>PyTorch</span><span>GANs</span><span>RegNet</span><span>Medical Imaging</span></div>
                     </div>
 
                     <div class="project-links">
@@ -149,9 +199,11 @@
                     <div class="card-content">
                         <h3>Breast Cancer Treatment Outcome Prediction</h3>
                         <p>
-                            Built ML models (ANN, Random Forest, XGBoost) to predict treatment outcomes using clinical and radiomics data. 
-                            Achieved 88.24% balanced accuracy with optimized pipelines and feature selection techniques.
+                            Predicted pathological complete response (pCR) and relapse-free survival on the I-SPY2 clinical dataset using ANN,
+                            ElasticNet, Random Forest and XGBoost. Applied LASSO and Recursive Feature Elimination to high-dimensional clinical and
+                            radiomics features, handled class imbalance with SMOTE, and reached 88.24% balanced accuracy with an ANN.
                         </p>
+                        <div class="tags"><span>Scikit-learn</span><span>XGBoost</span><span>ANN</span><span>SMOTE</span></div>
                     </div>
 
                     <div class="project-links">
@@ -161,14 +213,14 @@
                     </div>
                 </div>
 
-
                 <div class="card">
                     <div class="card-content">
-                        <h3>Time-Series Classification using KNN + FastDTW</h3>
+                        <h3>Distributed Time-Series Classification (KNN + FastDTW)</h3>
                         <p>
-                            Built scalable Human Activity Recognition models using PySpark and FastDTW. 
-                            Reduced computation time from hours to ~19 seconds while improving accuracy.
+                            Scalable Human Activity Recognition with KNN on PySpark RDDs, comparing Euclidean and FastDTW distances.
+                            FastDTW consistently improved accuracy, and the distributed implementation cut runtime from over half a day to about 19 seconds.
                         </p>
+                        <div class="tags"><span>PySpark</span><span>FastDTW</span><span>Distributed ML</span></div>
                     </div>
 
                     <div class="project-links">
@@ -180,11 +232,13 @@
 
                 <div class="card">
                     <div class="card-content">
-                        <h3>Agent-Based Disease Simulation</h3>
+                        <h3>Agent-Based Disease Transmission Simulation</h3>
                         <p>
-                            Developed simulation models to compare Influenza A and COVID-19 spread using agent-based modeling. 
-                            Evaluated mitigation strategies like masking and quarantine in dense populations.
+                            Python agent-based simulations comparing Influenza A and SARS-CoV-2 transmission. Evaluated masking and quarantine in
+                            simulated public environments: combined interventions were most effective at reducing outbreak duration, peak infections and
+                            mortality, especially in dense populations.
                         </p>
+                        <div class="tags"><span>Python</span><span>Agent-Based Modelling</span><span>Simulation</span></div>
                     </div>
 
                     <div class="project-links">
@@ -194,26 +248,6 @@
                     </div>
                 </div>
 
-            </div>
-        </section>
-
-
-        <section id="self-projects">
-        <h2>Self Projects</h2>
-            <div class="project-grid">
-                <div class="card">
-                    <div class="card-content">
-                        <h3>Medical RAG QA System</h3>
-                        <p>
-                            Designed a Retrieval-Augmented Generation system using LangChain and vector databases to answer domain-specific queries 
-                            with improved contextual accuracy and reduced hallucinations.
-                        </p>
-                    </div>
-
-                    <div class="project-links">
-                        <a href="https://github.com/neeraj-t11/Medical-Chatbot-RAG" target="_blank">GitHub</a>
-                    </div>
-                </div>
             </div>
         </section>
 
